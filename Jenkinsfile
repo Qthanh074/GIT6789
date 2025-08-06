@@ -10,27 +10,25 @@ pipeline {
         stage('Clone') {
             steps {
                 echo 'Cloning source code'
-                git branch: 'main', url: 'https://github.com/Qthanh074/TKPM7.git'
+                git branch: 'main', url: 'https://github.com/Qthanh074/git789.git'
             }
         }
-        stage('Check files') {
-    steps {
-        bat 'bat 'dir /s SNKRS.csproj''
-    }
-}
 
-        stage('Restore packages') {
+        stage('Check project file') {
             steps {
-                echo 'Restoring NuGet packages...'
+                bat 'dir /s SNKRS.csproj'
+            }
+        }
+
+        stage('Restore NuGet packages') {
+            steps {
                 bat "${env.NUGET} restore SNKRS.csproj"
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building .NET Framework project'
                 bat "${env.MSBUILD} SNKRS.csproj /p:Configuration=Release"
             }
         }
-    }
-}
+        }}
